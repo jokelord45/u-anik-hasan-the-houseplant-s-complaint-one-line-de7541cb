@@ -18,5 +18,12 @@ if (text.length < 1 || text.length > 140 || !/\S/.test(text)) {
 if (text.includes("\n")) {
   throw new Error("entry must be a single line");
 }
+const words = text.split(/\s+/).filter(Boolean);
+if (words.length > 20) {
+  throw new Error(`entry must be at most 20 words, got ${words.length}`);
+}
+if (words.length < 1) {
+  throw new Error("entry must hold at least one word");
+}
 writeFileSync(join(outDir, "entry.txt"), text, "utf8");
 console.log(`Wrote ${text.length} chars to ${join(outDir, "entry.txt")}`);
